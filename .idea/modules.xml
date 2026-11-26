@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/monorep.iml" filepath="$PROJECT_DIR$/monorep.iml" />
+      <module fileurl="file://$PROJECT_DIR$/priority queue/priority queue.iml" filepath="$PROJECT_DIR$/priority queue/priority queue.iml" />
     </modules>
   </component>
 </project>
