@@ -76,6 +76,34 @@ public class Heap {
             index = best;
         }
     }
+    private void sizeInc(){
+        Lenta[] neww = new Lenta[value.length * 2];
+        for (int i = 0; i < value.length; i++) {
+            neww[i] = value[i];
+        }
+        value = neww;
+    }
+    public void push(Lenta node){
+        if(quantityRec == value.length){
+            sizeInc();
+        }
+        value[quantityRec] = node;
+        quantityRec++;
+        shiftUp(quantityRec - 1);
+
+    }
+    public Lenta pop(){
+        if(quantityRec == 0){
+            throw new IllegalStateException("isEmpt");
+        }
+        Lenta top = value[0];
+        quantityRec --;
+        if(quantityRec > 0){
+            value[0] = value[quantityRec];
+            shiftDown(0);
+        }
+        return top;
+    }
 
 
 }
