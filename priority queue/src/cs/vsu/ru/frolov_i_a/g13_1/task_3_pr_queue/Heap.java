@@ -40,7 +40,41 @@ public class Heap {
         if(minheap){
             return order < 0;
         }else return order > 0;
+    }
+    private void swap(int i, int j){
+        Lenta t = value[i];
+        value[i] = value[j];
+        value[j] = t;
+    }
+    private void shiftUp(int index){
+        while(index > 0){
+            int parentIndex = parent(index);
+            if(!priority(value[index], value[parentIndex])){
+                break;
+            }
+            swap(index, parentIndex);
+            index = parentIndex;
+        }
 
+    }
+    private void shiftDown(int index){
+        while(true){
+            int left = leftChild(index);
+            int right = rightChild(index);
+            int best = index;
+
+            if(left < quantityRec && priority(value[left], value[best])){
+                best = left;
+            }
+            if(right < quantityRec && priority(value[right], value[best])){
+                best = right;
+            }
+            if(best == index){
+                break;
+            }
+            swap(index, best);
+            index = best;
+        }
     }
 
 
