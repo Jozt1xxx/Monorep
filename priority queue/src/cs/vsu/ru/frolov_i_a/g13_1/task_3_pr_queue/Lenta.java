@@ -3,12 +3,12 @@ package cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue;
 public class Lenta {
     private final long time;
     private final long id;
-    private final int firstIndex;
+    private final int firstIndexRec;
 
-    public Lenta(long time, long id, int firstIndex){
+    public Lenta(long time, long id, int firstIndexRec){
         this.time = time;
         this.id = id;
-        this.firstIndex = firstIndex;
+        this.firstIndexRec = firstIndexRec;
     }
 
     public long getTime(){
@@ -18,8 +18,12 @@ public class Lenta {
     public long getId(){
         return id;
     }
-    public long getFirstIndex(){
-        return firstIndex;
+    public long getFirstIndexRec(){
+        return firstIndexRec;
+    }
+    @Override
+    public String toString() {
+        return "Lenta{time=" + time + ", id=" + id + ", firstIndex=" + firstIndexRec + "}";
     }
 
 }

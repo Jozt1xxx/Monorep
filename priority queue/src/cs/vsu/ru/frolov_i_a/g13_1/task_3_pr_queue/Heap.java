@@ -36,7 +36,7 @@ public class Heap {
         int order;
         if(first.getTime() != second.getTime()){
             order = Long.compare(first.getTime(), second.getTime());
-        } else order = Long.compare(first.getFirstIndex(), second.getFirstIndex());
+        } else order = Long.compare(first.getFirstIndexRec(), second.getFirstIndexRec());
         if(minheap){
             return order < 0;
         }else return order > 0;
