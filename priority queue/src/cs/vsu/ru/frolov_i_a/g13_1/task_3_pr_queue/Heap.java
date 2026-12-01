@@ -104,6 +104,32 @@ public class Heap {
         }
         return top;
     }
+    public Lenta replaceTop(Lenta newNode) {
+        if (quantityRec == 0) {
+            throw new IllegalStateException("Heap is empty");
+        }
+        Lenta oldTop = value[0];
+        value[0] = newNode;
+        shiftDown(0);
+        return oldTop;
+    }
+    public void heapify(Lenta[] nodes) {
+        if (nodes == null || nodes.length == 0) {
+            this.quantityRec = 0;
+            return;
+        }
+        while (value.length < nodes.length) {
+            sizeInc();
+        }
+        for (int i = 0; i < nodes.length; i++) {
+            value[i] = nodes[i];
+        }
+        this.quantityRec = nodes.length;
+
+        for (int i = parent(quantityRec - 1); i >= 0; i--) {
+            shiftDown(i);
+        }
+    }
 
 
 }
