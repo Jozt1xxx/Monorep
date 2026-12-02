@@ -1,35 +1,41 @@
-package cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue;
+import cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue.HeapMergeIterator;
+import cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue.Lenta;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
-        Heap minHeap = new Heap(true);
 
-        minHeap.push(new Lenta(20, 0, 1));
-        minHeap.push(new Lenta(5, 1, 2 ));
-        minHeap.push(new Lenta(5, 0, 3));
-        minHeap.push(new Lenta(12, 2, 4));
-
-        System.out.println("Вершина (peek): " + minHeap.peek());
-        System.out.println("Замена вершины: " + minHeap.replaceTop(new Lenta(15, 3, 4)));
-
-        System.out.println("\nИзвлечение всех элементов по порядку:");
-        while (!minHeap.isEmpty()) {
-            System.out.println(minHeap.pop());
+    private static List toIterators(List feeds) {
+        List iterators = new ArrayList();
+        for (int i = 0; i < feeds.size(); i++) {
+            List feed = (List) feeds.get(i);
+            iterators.add(feed.iterator());
         }
+        return iterators;
+    }
 
-        Lenta[] l = {
-                new Lenta(30, 0, 1),
-                new Lenta(10, 1, 2),
-                new Lenta(25, 2, 3),
-                new Lenta(10, 0, 4)
-        };
+    public static void main(String[] args) {
+        List feeds = new ArrayList();
 
-        Heap maxHeap = new Heap(false);
-        maxHeap.heapify(l);
+        List f0 = new ArrayList();
+        f0.add(new Lenta(10L, 1L, 0));
+        f0.add(new Lenta(25L, 2L, 0));
+        feeds.add(f0);
 
-        System.out.println("\nMax-heap после heapify:");
-        while (!maxHeap.isEmpty()) {
-            System.out.println(maxHeap.pop());
+        List f1 = new ArrayList();
+        f1.add(new Lenta(10L, 3L, 1));
+        f1.add(new Lenta(15L, 4L, 1));
+        feeds.add(f1);
+
+        List f2 = new ArrayList();
+        f2.add(new Lenta(5L, 5L, 2));
+        feeds.add(f2);
+
+        HeapMergeIterator it = new HeapMergeIterator(toIterators(feeds));
+        while (it.hasNext()) {
+            Lenta item = (Lenta) it.next();
+            System.out.println(item);
         }
     }
 }
