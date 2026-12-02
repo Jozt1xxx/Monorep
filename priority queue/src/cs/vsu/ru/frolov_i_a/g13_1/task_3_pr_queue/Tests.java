@@ -33,48 +33,6 @@ public class Tests {
         runBenchmarks();
     }
 
-    public static class HeapMergeIterator implements Iterator {
-        private final List sources;
-        private final Heap heap;
-
-        public HeapMergeIterator(List sources) {
-            this.sources = new ArrayList(sources);
-            this.heap = new Heap(true);
-
-            List heads = new ArrayList();
-            for (int i = 0; i < this.sources.size(); i++) {
-                Iterator it = (Iterator) this.sources.get(i);
-                if (it.hasNext()) {
-                    heads.add(it.next());
-                }
-            }
-            if (!heads.isEmpty()) {
-                heap.heapify((Lenta[]) heads.toArray(new Lenta[0]));
-            }
-        }
-
-        @Override
-        public boolean hasNext() {
-            return !heap.isEmpty();
-        }
-
-        @Override
-        public Object next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-            Lenta top = heap.peek();
-            int srcIdx = ((Number) top.getFirstIndexRec()).intValue();
-            Iterator srcIt = (Iterator) sources.get(srcIdx);
-
-            if (srcIt.hasNext()) {
-                heap.replaceTop((Lenta) srcIt.next());
-            } else {
-                heap.pop();
-            }
-            return top;
-        }
-    }
 
     public static List mergeEtalon(List sources) {
         List all = new ArrayList();
@@ -106,7 +64,7 @@ public class Tests {
         return new Lenta(time, id, src);
     }
 
-    private static List drain(HeapMergeIterator it) {
+    private static List fold(HeapMergeIterator it) {
         List res = new ArrayList();
         while (it.hasNext()) {
             res.add(it.next());
@@ -118,13 +76,13 @@ public class Tests {
         // 1. Пустые источники
         List emptyAll = Arrays.asList(Collections.emptyList(), Collections.emptyList());
         List emptyIts = Arrays.asList(((List) emptyAll.get(0)).iterator(), ((List) emptyAll.get(1)).iterator());
-        if (!drain(new HeapMergeIterator(emptyIts)).isEmpty()) {
+        if (!fold(new HeapMergeIterator(emptyIts)).isEmpty()) {
             throw new AssertionError("Пустые источники должны дать пустой список");
         }
 
         // 2. Один источник
         List one = Arrays.asList(rec(5, 1, 0), rec(10, 2, 0), rec(10, 3, 0), rec(15, 4, 0));
-        List outOne = drain(new HeapMergeIterator(Collections.singletonList(one.iterator())));
+        List outOne = fold(new HeapMergeIterator(Collections.singletonList(one.iterator())));
         if (outOne.size() != 4 || ((Lenta) outOne.get(1)).getId() != 2 || ((Lenta) outOne.get(2)).getId() != 3) {
             throw new AssertionError("Ошибка на одном источнике");
         }
@@ -135,7 +93,7 @@ public class Tests {
                 Arrays.asList(rec(10, 10, 1)),
                 Arrays.asList(rec(10, 20, 2), rec(20, 21, 2))
         );
-        List outDiff = drain(new HeapMergeIterator(Arrays.asList(
+        List outDiff = fold(new HeapMergeIterator(Arrays.asList(
                 ((List) diff.get(0)).iterator(),
                 ((List) diff.get(1)).iterator(),
                 ((List) diff.get(2)).iterator()
@@ -185,7 +143,7 @@ public class Tests {
             for (int s = 0; s < warm.size(); s++) {
                 warmIts.add(((List) warm.get(s)).iterator());
             }
-            drain(new HeapMergeIterator(warmIts));
+            fold(new HeapMergeIterator(warmIts));
         }
 
         System.out.printf("%-10s %-14s %-14s %-14s %-14s%n",
@@ -200,7 +158,7 @@ public class Tests {
 
             long m1 = memUsed();
             long t1 = System.nanoTime();
-            drain(new HeapMergeIterator(its));
+            fold(new HeapMergeIterator(its));
             long t2 = System.nanoTime();
             long m2 = memUsed();
 
