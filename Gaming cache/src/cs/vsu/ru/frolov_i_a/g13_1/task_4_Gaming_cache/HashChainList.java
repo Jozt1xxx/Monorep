@@ -32,9 +32,6 @@ public class HashChainList<K, V>{
 
     }
     private ChainNode<K, V> head;
-    public  HashChainList(){
-        this.head = null;
-    }
     public ChainNode findNode(K key, BiPredicate<K, K> equals){
         ChainNode<K, V> curr = head;
         while (curr != null){

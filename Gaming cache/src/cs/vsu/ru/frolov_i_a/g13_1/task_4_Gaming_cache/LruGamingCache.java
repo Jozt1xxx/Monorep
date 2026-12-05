@@ -101,4 +101,31 @@ public class LruGamingCache<K, V> {
     public boolean isEmpty() {
         return table.isEmpty();
     }
+    public boolean containsKey(K key) {
+        if (key == null) {
+            throw new IllegalArgumentException("Key must not be null");
+        }
+        return table.get(key) != null;
+    }
+
+    public String dumpOrderMruToLru() {
+        int count = size();
+        if (count == 0) {
+            return "[]";
+        }
+        @SuppressWarnings("unchecked")
+        K[] keys = (K[]) new Object[count];
+        lruList.fillKeysMruToLru(keys);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < count; i++) {
+            if (i > 0) {
+                sb.append(", ");
+            }
+            sb.append(keys[i]);
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }

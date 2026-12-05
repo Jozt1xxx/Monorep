@@ -34,6 +34,15 @@ public class DoublyLinkedLruList<K, V> {
             tail = node;
         }
     }
+    public void fillKeysMruToLru(K[] keys) {
+        int i = 0;
+        LruNode<K, V> current = head;
+        while (current != null && i < keys.length) {
+            keys[i] = current.getKey();
+            i++;
+            current = current.getNext();
+        }
+    }
 
     public void removeNode(LruNode<K, V> node) {
         if (node == null) {
@@ -73,4 +82,5 @@ public class DoublyLinkedLruList<K, V> {
         removeNode(last);
         return last;
     }
+
 }
