@@ -1,3 +1,5 @@
+package cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue;
+
 import cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue.HeapMergeIterator;
 import cs.vsu.ru.frolov_i_a.g13_1.task_3_pr_queue.Lenta;
 
